@@ -11,7 +11,7 @@
 
 *Revisão de literatura · auditoria de citações · auditoria de afirmações/evidências · preflight de manuscrito · resposta a revisores · auditoria de reprodutibilidade · plano de gestão de dados. O plugin registra os corpos dos skills; as ferramentas continuam em seus próprios pacotes.*
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 

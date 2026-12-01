@@ -11,7 +11,7 @@
 
 *साहित्य समीक्षा · साइटेशन ऑडिट · दावा/प्रमाण ऑडिट · पांडुलिपि प्रीफ़्लाइट · समीक्षक-उत्तर · प्रतिलिपि-क्षमता ऑडिट · डेटा-प्रबंधन योजना। प्लगइन स्किल के बॉडी पंजीकृत करता है; टूल अपने-अपने पैकेज में रहते हैं।*
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
