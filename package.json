@@ -34,7 +34,8 @@
     "SECURITY.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
-    "locale/*.json"
+    "locale/*.json",
+    "icon.png"
   ],
   "sideEffects": false,
   "dsh": {
@@ -76,5 +77,6 @@
     "test": "vitest run",
     "check:lockfile": "node scripts/check-lockfile-drift.mjs",
     "verify:package": "node scripts/verify-package.mjs"
-  }
+  },
+  "icon": "icon.png"
 }
