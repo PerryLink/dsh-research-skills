@@ -10,7 +10,7 @@ const fail = message => {
   process.exit(1)
 }
 
-for (const file of ['lib/index.js', 'lib/index.d.ts', 'README.md', 'README-zh.md', 'CHANGELOG.md', 'LICENSE', 'cordis.patch.yml']) {
+for (const file of ['lib/index.js', 'lib/index.d.ts', 'README.md', 'README.zh.md', 'CHANGELOG.md', 'LICENSE', 'cordis.patch.yml']) {
   if (!existsSync(path.join(root, file))) fail(`missing ${file}`)
 }
 if (!(pkg.files ?? []).includes('skills')) fail('package.json#files does not publish skills')
