@@ -11,7 +11,7 @@
 
 *Literature review · citation audit · claim/evidence audit · manuscript preflight · reviewer response · reproducibility audit · data-management plan. The plugin registers the skill bodies; the tools stay in their own packages.*
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
