@@ -15,7 +15,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-<sub>Compatibilidade de host: DeepSeek Harness `dsh-v0.2.2-rc.4` (verificado em 2026-11-18).</sub>
+<sub>Compatibilidade de host: DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12).</sub>
 
 </div>
 

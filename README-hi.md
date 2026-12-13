@@ -15,7 +15,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-<sub>होस्ट संगतता: DeepSeek Harness `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित)।</sub>
+<sub>होस्ट संगतता: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित)।</sub>
 
 </div>
 

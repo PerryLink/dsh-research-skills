@@ -15,7 +15,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-<sub>宿主兼容性：DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 核验）。</sub>
+<sub>宿主兼容性：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 核验）。</sub>
 
 </div>
 
@@ -61,7 +61,7 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 | | |
 |---|---|
-| DeepSeek Harness | peer 区间 `dsh-v0.2.3-alpha.1`（2026-11-22）；`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | peer 区间 `dsh-v0.3.0-rc.1`（2026-12-12 核验）；`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 运行时依赖 | **零** |
 
