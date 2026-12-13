@@ -71,6 +71,12 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 *एनिमेटेड: 2026-11-21 को `pnpm test`, `pnpm run verify:package` और `pnpm run check:lockfile` का असली आउटपुट (1 फ़ाइल में 3 टेस्ट; प्लगइन का कोई CLI नहीं है, इसलिए उसका अपना सूट और पैकेज गेट ही रन हैं)। पास-मार्कर छोड़ा गया है क्योंकि टर्मिनल फ़ॉन्ट में वह ग्लिफ़ नहीं है; फ़ाइल नाम, गिनतियाँ और गेट की पंक्तियाँ शब्दशः हैं।*
 
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): इस पैकेज को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम Research Skills, संस्करण बैज v0.1.9, पैकेज id dsh-research-skills, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
+
+![dsh-research-skills का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Skills, संस्करण बैज v0.1.9 और कंपोनेंट स्थिति 1 total · 1 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
+
+*यह चित्र DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर के पुराने चित्र अभी भी इलस्ट्रेटिव मॉकअप हैं।*
+
 ```sh
 pnpm install
 pnpm run check:lockfile

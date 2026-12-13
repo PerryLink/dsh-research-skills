@@ -71,6 +71,12 @@ Los skills aparecen en el catálogo de skills de la sesión; las herramientas a 
 
 *Animado: la salida real de `pnpm test`, `pnpm run verify:package` y `pnpm run check:lockfile` el 2026-11-21 (3 tests en 1 archivo; el plugin no tiene CLI, así que su propia suite y las compuertas del paquete son la ejecución). La marca de aprobado se omite porque la fuente del terminal no tiene ese glifo; los nombres de archivo, los conteos y las líneas de las compuertas son literales.*
 
+**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar este paquete en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre Research Skills, la insignia v0.1.9, el id de paquete dsh-research-skills, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
+
+![dsh-research-skills captura real de la interfaz web de DSH: la página de detalle del plugin en Plugins → Installed con el nombre Research Skills, la insignia v0.1.9 y el estado de los componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
+
+*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
+
 ```sh
 pnpm install
 pnpm run check:lockfile

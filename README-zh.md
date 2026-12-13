@@ -73,6 +73,12 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 *动图是 2026-11-21 真实运行的 `pnpm test`、`pnpm run verify:package` 与 `pnpm run check:lockfile` 输出（1 个文件 3 个测试；插件没有 CLI，所以它自己的测试套件与包检查就是这次运行）。勾选符号因终端字体没有该字形而省略；文件名、计数与检查行均逐字保留。*
 
+**真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 Research Skills、版本徽章 v0.1.9、包 id dsh-research-skills、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
+
+![dsh-research-skills 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Skills、版本徽章 v0.1.9 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
+
 ```sh
 pnpm install
 pnpm run check:lockfile

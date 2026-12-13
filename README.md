@@ -71,6 +71,12 @@ The skills appear in the session skill catalog; the tools they reference are sep
 
 *Animated: the real `pnpm test`, `pnpm run verify:package` and `pnpm run check:lockfile` output on 2026-11-21 (3 tests in 1 file; the plugin has no CLI, so its own suite and package gates are the run). The pass marker is omitted because the terminal font has no check-mark glyph; the file names, counts and gate lines are verbatim.*
 
+**Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing this package into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name Research Skills, the v0.1.9 badge, the package id dsh-research-skills, the description, the enable toggle and the Components status `1 total · 1 running`.
+
+![dsh-research-skills real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name Research Skills, the v0.1.9 badge and the component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older images above remain illustrative mockups.*
+
 ```sh
 pnpm install
 pnpm run check:lockfile

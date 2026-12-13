@@ -6,6 +6,12 @@
 
 - Docs: the compatibility table (Chinese and English) named the retired peer line `dsh-v0.2.3-alpha.1` and omitted the third `engines.dsh` clause that `package.json` declares; it now names the `dsh-v0.3.0-rc.1` line the header already verified on 2026-12-12 and spells out the full `>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` range. The Chinese, Spanish, Portuguese and Hindi host-compatibility sub-lines also carried a stale `2026-11-18` verification stamp and now match the header. No code change.
 
+## [0.1.9] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name Research Skills, the v0.1.9 badge and the `1 total · 1 running` component status. All five READMEs link `docs/assets/dsh-research-skills-plugins-card-2026-12-13.png`; the existing test-run image keeps its illustrative-mockup label. `capture.json` and `screenshots.json` record the real capture (command, selectors, assertions, SHA-256). No code/API change.
+
 ## [0.1.8] - 2026-12-13
 
 ### Changed
