@@ -69,6 +69,8 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 ![dsh-research-skills 测试套件与包检查：3 个测试的真实运行——七个 SKILL.md 全部加载、格式错误的 frontmatter 被拒绝、七个 skill 全部经 ctx.skills 注册、enabled: false 时一个也不注册——随后是包检查与锁文件检查的输出](docs/assets/dsh-research-skills-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实运行的 `pnpm test`、`pnpm run verify:package` 与 `pnpm run check:lockfile` 输出（1 个文件 3 个测试；插件没有 CLI，所以它自己的测试套件与包检查就是这次运行）。勾选符号因终端字体没有该字形而省略；文件名、计数与检查行均逐字保留。*
 
 ```sh

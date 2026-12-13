@@ -67,7 +67,7 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 ## विकास
 
-![dsh-research-skills टेस्ट सूट और पैकेज गेट: 3 टेस्ट की असली रन — सातों SKILL.md फ़ाइलें लोड होती हैं, गलत frontmatter अस्वीकार होता है, सातों स्किल ctx.skills से पंजीकृत होते हैं और enabled: false किसी को भी पंजीकृत नहीं करता — इसके बाद पैकेज और लॉकफ़ाइल गेट का आउटपुट](docs/assets/dsh-research-skills-demo.gif)
+![dsh-research-skills टेस्ट सूट और पैकेज गेट: 3 टेस्ट की इलस्ट्रेटिव मॉकअप — सातों SKILL.md फ़ाइलें लोड होती हैं, गलत frontmatter अस्वीकार होता है, सातों स्किल ctx.skills से पंजीकृत होते हैं और enabled: false किसी को भी पंजीकृत नहीं करता — इसके बाद पैकेज और लॉकफ़ाइल गेट का आउटपुट](docs/assets/dsh-research-skills-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm test`, `pnpm run verify:package` और `pnpm run check:lockfile` का असली आउटपुट (1 फ़ाइल में 3 टेस्ट; प्लगइन का कोई CLI नहीं है, इसलिए उसका अपना सूट और पैकेज गेट ही रन हैं)। पास-मार्कर छोड़ा गया है क्योंकि टर्मिनल फ़ॉन्ट में वह ग्लिफ़ नहीं है; फ़ाइल नाम, गिनतियाँ और गेट की पंक्तियाँ शब्दशः हैं।*
 

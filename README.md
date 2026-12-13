@@ -67,6 +67,8 @@ The skills appear in the session skill catalog; the tools they reference are sep
 
 ![dsh-research-skills test suite and package gates: a real run of the 3 tests — all seven SKILL.md files load, malformed frontmatter is rejected, all seven skills register through ctx.skills, enabled: false registers none — followed by the package and lockfile gate output](docs/assets/dsh-research-skills-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the real `pnpm test`, `pnpm run verify:package` and `pnpm run check:lockfile` output on 2026-11-21 (3 tests in 1 file; the plugin has no CLI, so its own suite and package gates are the run). The pass marker is omitted because the terminal font has no check-mark glyph; the file names, counts and gate lines are verbatim.*
 
 ```sh

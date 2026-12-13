@@ -67,7 +67,7 @@ Os skills aparecem no catálogo de skills da sessão; as ferramentas que eles re
 
 ## Desenvolvimento
 
-![dsh-research-skills suíte de testes e gates do pacote: uma execução real dos 3 testes — os sete arquivos SKILL.md carregam, frontmatter malformado é rejeitado, os sete skills se registram via ctx.skills e enabled: false não registra nenhum — seguida da saída dos gates do pacote e do lockfile](docs/assets/dsh-research-skills-demo.gif)
+![dsh-research-skills suíte de testes e gates do pacote: uma mockup ilustrativo (saída real renderizada) dos 3 testes — os sete arquivos SKILL.md carregam, frontmatter malformado é rejeitado, os sete skills se registram via ctx.skills e enabled: false não registra nenhum — seguida da saída dos gates do pacote e do lockfile](docs/assets/dsh-research-skills-demo.gif)
 
 *Animado: a saída real de `pnpm test`, `pnpm run verify:package` e `pnpm run check:lockfile` em 2026-11-21 (3 testes em 1 arquivo; o plugin não tem CLI, então sua própria suíte e os gates do pacote são a execução). A marca de aprovação é omitida porque a fonte do terminal não tem esse glifo; os nomes de arquivo, as contagens e as linhas dos gates são literais.*
 
