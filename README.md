@@ -15,7 +15,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-English · [简体中文](README.zh.md)
+English · [简体中文](README-zh.md)
 
 ---
 
