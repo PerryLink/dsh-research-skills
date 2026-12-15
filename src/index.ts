@@ -62,11 +62,76 @@ function frontmatterOf(input: string): { fields: Record<string, string>; body: s
   const end = text.indexOf('\n---', 4)
   if (end === -1) throw new Error('skill frontmatter is not terminated')
   const fields: Record<string, string> = {}
-  for (const line of text.slice(4, end).split('\n')) {
-    const match = /^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/u.exec(line)
-    if (match !== null) fields[match[1]!] = match[2]!.trim()
+  const lines = text.slice(4, end).split('\n')
+  let index = 0
+  while (index < lines.length) {
+    const line = lines[index]!
+    if (line.trim() === '' || line.trimStart().startsWith('#')) {
+      index += 1
+      continue
+    }
+    const match = /^([A-Za-z][A-Za-z0-9_-]*):(?:\s*(.*))?$/u.exec(line)
+    if (match === null) throw new Error(`frontmatter line ${index + 1} is not a key: value pair`)
+    const key = match[1]!
+    if (fields[key] !== undefined) throw new Error(`duplicate frontmatter field "${key}"`)
+    const raw = (match[2] ?? '').trim()
+    index += 1
+    if (/^[|>][+-]?$/u.test(raw)) {
+      const style = raw[0]!
+      const chomp = raw[1]
+      const block: string[] = []
+      while (index < lines.length && (lines[index]!.trim() === '' || /^[ \t]/u.test(lines[index]!))) {
+        block.push(lines[index]!)
+        index += 1
+      }
+      while (block.length > 0 && block[block.length - 1]!.trim() === '') block.pop()
+      const indents = block.filter(line => line.trim() !== '').map(line => /^[ \t]*/u.exec(line)![0].length)
+      const indent = indents.length === 0 ? 0 : Math.min(...indents)
+      const content = block.map(line => line.slice(Math.min(indent, line.length)))
+      let value: string
+      if (style === '>') {
+        value = content.reduce((out, item) => {
+          if (item.trim() === '') return `${out}\n`
+          return out === '' || out.endsWith('\n') ? `${out}${item.trim()}` : `${out} ${item.trim()}`
+        }, '')
+      } else {
+        value = content.join('\n')
+      }
+      fields[key] = chomp === '-' || chomp === undefined ? value.replace(/\n+$/u, '') : `${value}\n`
+      continue
+    }
+    let value = raw
+    const plain: string[] = []
+    while (index < lines.length && /^[ \t]/u.test(lines[index]!) && lines[index]!.trim() !== '') {
+      plain.push(lines[index]!.trim())
+      index += 1
+    }
+    if (plain.length > 0) value = [value, ...plain].join(' ').trim()
+    fields[key] = stripQuotes(value)
   }
   return { fields, body: text.slice(end + 4).replace(/^\s*\n/u, '') }
+}
+
+/** Decode YAML single/double quoted scalars (the supported subset). */
+function stripQuotes(value: string): string {
+  if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+    return value.slice(1, -1).replace(/\\(["\\nrt])/gu, (_match, escaped: string) => {
+      switch (escaped) {
+        case 'n':
+          return '\n'
+        case 'r':
+          return '\r'
+        case 't':
+          return '\t'
+        default:
+          return escaped
+      }
+    })
+  }
+  if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
+    return value.slice(1, -1).replace(/''/gu, "'")
+  }
+  return value
 }
 
 /**

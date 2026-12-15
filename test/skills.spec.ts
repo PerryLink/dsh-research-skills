@@ -32,6 +32,25 @@ describe('loadSkills', () => {
   it('rejects malformed frontmatter', () => {
     expect(() => parseSkill('no frontmatter', '/x')).toThrow(/frontmatter/u)
     expect(() => parseSkill('---\nname: Bad_Name\ndescription: x\n---\nbody', '/x')).toThrow(/skill name/u)
+    expect(() => parseSkill('---\nname: dup\nname: dup\ndescription: x\n---\nbody', '/x')).toThrow(/duplicate/u)
+    expect(() => parseSkill('---\nname: bad\nnot a pair\ndescription: x\n---\nbody', '/x')).toThrow(/key: value/u)
+  })
+
+  it('reads quoted, folded and multi-line plain frontmatter scalars', () => {
+    const quoted = parseSkill(
+      '---\nname: quoted-skill\ndescription: "A colon: and \\"quotes\\""\nwhenToUse: \'single \'\'quoted\'\'\'\n---\nbody',
+      '/x',
+    )
+    expect(quoted.description).toBe('A colon: and "quotes"')
+    expect(quoted.whenToUse).toBe("single 'quoted'")
+    const multiline = parseSkill(
+      '---\nname: multi-skill\ndescription: >-\n  first line\n  second line\n\n  new paragraph\nwhenToUse: |\n  line one\n  line two\n---\nbody',
+      '/x',
+    )
+    expect(multiline.description).toBe('first line second line\nnew paragraph')
+    expect(multiline.whenToUse).toBe('line one\nline two')
+    const plain = parseSkill('---\nname: plain-skill\ndescription: first\n  continued here\n---\nbody', '/x')
+    expect(plain.description).toBe('first continued here')
   })
 })
 

@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-15
+
 ### Fixed
 
-- Docs: the compatibility table (Chinese and English) named the retired peer line `dsh-v0.2.3-alpha.1` and omitted the third `engines.dsh` clause that `package.json` declares; it now names the `dsh-v0.3.0-rc.1` line the header already verified on 2026-12-12 and spells out the full `>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` range. The Chinese, Spanish, Portuguese and Hindi host-compatibility sub-lines also carried a stale `2026-11-18` verification stamp and now match the header. No code change.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+- Docs: the five-language compatibility rows now name the DSH `dsh-v0.3.0-rc.1` line and the current `engines.dsh` range matching `package.json`; stale verification stamps were refreshed. No code change.
 
 ## [0.1.9] - 2026-12-13
 

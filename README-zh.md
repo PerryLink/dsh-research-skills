@@ -61,7 +61,7 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 | | |
 |---|---|
-| DeepSeek Harness | peer 区间 `dsh-v0.3.0-rc.1`（2026-12-12 核验）；`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 运行时依赖 | **零** |
 
