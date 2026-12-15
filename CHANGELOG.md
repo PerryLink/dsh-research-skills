@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-15
+
+### Fixed
+
+- Docs: document fail-fast skill loading (one malformed SKILL.md fails the whole apply; no partial registration) in all five READMEs. No code/API change.
+
 ## [0.1.10] - 2026-12-15
 
 ### Fixed
