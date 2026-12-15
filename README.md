@@ -54,6 +54,7 @@ The skills appear in the session skill catalog; the tools they reference are sep
 - **No tools, no storage, no network.** It only calls `ctx.skills.register`.
 - **No hidden instructions.** Every body is a plain `SKILL.md` in this package.
 - **No journal-specific rules.** The checklist skills say which guideline starter items they cover and which they do not.
+- **No partial registration.** One malformed `SKILL.md` fails the whole apply instead of silently skipping that skill; fix the file and reload.
 
 ## Compatibility
 

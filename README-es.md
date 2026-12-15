@@ -56,6 +56,7 @@ Los skills aparecen en el catálogo de skills de la sesión; las herramientas a 
 - **Sin herramientas, sin almacenamiento, sin red.** Solo llama a `ctx.skills.register`.
 - **Sin instrucciones ocultas.** Cada cuerpo es un `SKILL.md` plano dentro de este paquete.
 - **Sin reglas específicas de revista.** Los skills de checklist dicen qué ítems iniciales de la guía cubren y cuáles no.
+- **Sin registro parcial.** Un `SKILL.md` mal formado hace fallar todo el apply en vez de omitir ese skill en silencio; corrige el archivo y recarga.
 
 ## Compatibilidad
 

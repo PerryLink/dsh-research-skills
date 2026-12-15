@@ -56,6 +56,7 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 - **没有工具、没有存储、不联网。** 只调用 `ctx.skills.register`。
 - **没有隐藏指令。** 每个正文都是本包里的纯 `SKILL.md`。
 - **没有期刊专属规则。** 清单类技能会说明覆盖了哪些指南起步项、没覆盖哪些。
+- **不做部分注册。** 单个 `SKILL.md` 格式错误会让整次 apply 失败，而不是静默跳过该技能；请修正文件后重新加载。
 
 ## 兼容性
 

@@ -56,6 +56,7 @@ Os skills aparecem no catálogo de skills da sessão; as ferramentas que eles re
 - **Sem ferramentas, sem armazenamento, sem rede.** Ele só chama `ctx.skills.register`.
 - **Sem instruções ocultas.** Cada corpo é um `SKILL.md` simples dentro deste pacote.
 - **Sem regras específicas de periódico.** Os skills de checklist dizem quais itens iniciais da diretriz cobrem e quais não cobrem.
+- **Sem registro parcial.** Um `SKILL.md` malformado faz todo o apply falhar em vez de ignorar esse skill em silêncio; corrija o arquivo e recarregue.
 
 ## Compatibilidade
 
