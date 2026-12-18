@@ -11,11 +11,11 @@
 
 *Revisión de literatura · auditoría de citas · auditoría de afirmaciones/evidencia · preflight de manuscrito · respuesta a revisores · auditoría de reproducibilidad · plan de gestión de datos. El plugin registra los cuerpos de los skills; las herramientas siguen en sus propios paquetes.*
 
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-
-<sub>Compatibilidad de host: DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado el 2026-12-12).</sub>
 
 </div>
 
@@ -62,7 +62,7 @@ Los skills aparecen en el catálogo de skills de la sesión; las herramientas a 
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Dependencias en tiempo de ejecución | **cero** |
 

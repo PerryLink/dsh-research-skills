@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-18
+
+### Changed
+
+- Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clauses kept) and refresh the five-language README verification stamps and compatibility rows to `dsh-v0.3.0-rc.4` / 2026-12-18.
+- Docs: normalize the host-compatibility sentence in `README-es.md` / `README-pt.md` / `README-hi.md` to the standard stamp line and remove the duplicate `<sub>` host-compat lines from `README-zh.md` / `README-es.md` / `README-pt.md` / `README-hi.md`.
+- Toolchain: align devDependencies and `minimumReleaseAgeExclude` to Cordis 4.2.1 / Schemastery 3.20.1; refresh `pnpm-lock.yaml`.
+- Version 0.1.12 (`src/version.ts`; rebuilt `lib/`).
+
 ## [0.1.11] - 2026-12-15
 
 ### Fixed

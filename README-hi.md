@@ -11,11 +11,11 @@
 
 *साहित्य समीक्षा · साइटेशन ऑडिट · दावा/प्रमाण ऑडिट · पांडुलिपि प्रीफ़्लाइट · समीक्षक-उत्तर · प्रतिलिपि-क्षमता ऑडिट · डेटा-प्रबंधन योजना। प्लगइन स्किल के बॉडी पंजीकृत करता है; टूल अपने-अपने पैकेज में रहते हैं।*
 
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-
-<sub>होस्ट संगतता: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित)।</sub>
 
 </div>
 
@@ -62,7 +62,7 @@ dsh --profile <name> --dump-config | grep dsh-research-skills
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
