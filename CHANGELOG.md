@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 ## [0.1.12] - 2026-12-18
 
 ### Changed
