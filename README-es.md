@@ -1,203 +1,119 @@
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-skills-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-hero-en-light.webp" width="100%" alt="dsh-research-skills: tres de los siete skills SOP — literature-review termina en un informe de suficiencia, citation-audit en un veredicto por referencia, manuscript-preflight en hallazgos más una lista de lo no comprobado — con los siete directorios de skills, los hechos de registro de apply() y el límite de sin herramientas y sin red a la derecha">
-</picture>
-
 # dsh-research-skills
 
-**Siete skills SOP de investigación para DeepSeek Harness — cada uno termina en un registro o en un veredicto explícito, nunca solo en prosa.**
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-*Revisión de literatura · auditoría de citas · auditoría de afirmaciones/evidencia · preflight de manuscrito · respuesta a revisores · auditoría de reproducibilidad · plan de gestión de datos. El plugin registra los cuerpos de los skills; las herramientas siguen en sus propios paquetes.*
+[English](README.md) | [简体中文](README-zh.md) | Español
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+**Siete habilidades SOP de investigación para DeepSeek Harness: cada una termina en un registro o un veredicto explícito, nunca solo en prosa.**
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+<!-- /automd:compat -->
 
-</div>
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **4,142** (2026-11-10 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-10:2026-12-21/dsh-research-skills); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
 
----
+## Descripción general
 
-## Skills
+`dsh-research-skills` registra siete habilidades estructuradas de procedimiento operativo estándar (SOP) en DeepSeek Harness mediante `ctx.skills.register`: `literature-review`, `citation-audit`, `claim-evidence-audit`, `manuscript-preflight`, `reviewer-response`, `reproducibility-audit` y `data-management-plan`. Cada habilidad indica al agente la secuencia exacta de herramientas de investigación complementarias a invocar, el artefacto terminal requerido (como un informe de suficiencia, veredicto por referencia, tabla de cobertura o manifiesto de artefactos) y las afirmaciones que debe negarse a emitir sin evidencias respaldadas por herramientas. El complemento distribuye definiciones puras `SKILL.md` con cero dependencias de ejecución, cero acceso a red y cero estado local.
 
-| Skill | Cuándo usarlo | Termina en |
-|---|---|---|
-| `literature-review` | se pide una revisión / related work / mapa de evidencia | informe de suficiencia + informe sellado |
-| `citation-audit` | una lista de referencias debe ser real, correcta y no retractada | veredicto por referencia + exportación |
-| `claim-evidence-audit` | hay afirmaciones que comprobar contra su evidencia | rastro claim → evidencia → veredicto |
-| `manuscript-preflight` | el usuario está a punto de enviar | hallazgos por comprobación + lista de "no comprobado" |
-| `reviewer-response` | los comentarios de los revisores piden una carta punto por punto | tabla de cobertura + carta de respuesta |
-| `reproducibility-audit` | "¿puede alguien reproducir esto?" | manifiesto de artefactos + veredicto de deriva |
-| `data-management-plan` | toca entregar un DMP / ética / declaración de disponibilidad de datos | secciones completadas + preguntas abiertas |
+## Inicio rápido
 
-Cada `SKILL.md` indica las herramientas concretas (`lit_search`, `cite_verify`, `claim_check`, `research_trail`, `repro_audit`, `dmp`, …), el orden en que hay que llamarlas y qué no se debe afirmar nunca.
+Instala el paquete en tu espacio de trabajo de DeepSeek Harness:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-skills-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-flow-v5-light.svg" width="100%" alt="dsh-research-skills estructura: cada skills/<name>/SKILL.md ordenado se lee, su frontmatter YAML y su cuerpo se analizan y validan, y luego cada uno se registra mediante ctx.skills.register para que el catálogo de skills de la sesión contenga los siete; los campos analizados y la costura de registro se muestran a la derecha, y la compuerta del paquete mantiene honestos la lista de archivos publicados y el conjunto vacío de dependencias en tiempo de ejecución">
-</picture>
-
-*Estructura: cargar → analizar → registrar; los siete cuerpos `SKILL.md` son todo el plugin, y las herramientas que nombran viven en otros paquetes. Las etiquetas de token dentro del diagrama son los nombres reales de la API y de los campos, así que la misma imagen sirve para los cinco idiomas.*
-
-## Instalación
-
-```sh
+```bash
 dsh plugin --profile <name> add dsh-research-skills
-dsh --profile <name> --dump-config | grep dsh-research-skills
 ```
 
-Los skills aparecen en el catálogo de skills de la sesión; las herramientas a las que hacen referencia son paquetes aparte (instala el research suite para el conjunto completo).
+Habilita el complemento en tu configuración de DSH (habilitado por defecto):
 
-## Lo que no hace
+```yaml
+plugins:
+  "dsh-research-skills":
+    enabled: true
+```
 
-- **Sin herramientas, sin almacenamiento, sin red.** Solo llama a `ctx.skills.register`.
-- **Sin instrucciones ocultas.** Cada cuerpo es un `SKILL.md` plano dentro de este paquete.
-- **Sin reglas específicas de revista.** Los skills de checklist dicen qué ítems iniciales de la guía cubren y cuáles no.
-- **Sin registro parcial.** Un `SKILL.md` mal formado hace fallar todo el apply en vez de omitir ese skill en silencio; corrige el archivo y recarga.
+Una vez cargado, invoca cualquiera de los siete flujos de trabajo de forma natural en el chat (por ejemplo, solicitando una auditoría de citas, una verificación previa de manuscrito o una respuesta punto por punto a revisores) para que el host asocie el procedimiento `SKILL.md` correspondiente.
+
+## Capacidades principales
+
+- **SOP de revisión bibliográfica (`literature-review`)**: Guía el descubrimiento, cribado y síntesis bibliográfica para que cada revisión termine en un informe de suficiencia y una pista de auditoría sellada.
+- **SOP de auditoría de citas (`citation-audit`)**: Exige resolución real de DOI/metadatos y comprobaciones de retractación para que cada referencia reciba un veredicto explícito por referencia y una exportación.
+- **SOP de auditoría afirmación-evidencia (`claim-evidence-audit`)**: Encadena la extracción de afirmaciones con fragmentos de evidencia anclados para que cada aserción lleve una pista de veredicto afirmación-a-evidencia.
+- **SOP de verificación previa de manuscrito (`manuscript-preflight`)**: Orquesta las comprobaciones previas al envío y exige una lista explícita de "no comprobado" junto a cada hallazgo.
+- **SOP de respuesta a revisores (`reviewer-response`)**: Estructura la redacción de respuestas punto por punto en una tabla de cobertura numerada y una carta de respuesta completa.
+- **SOP de reproducibilidad y DMP (`reproducibility-audit`, `data-management-plan`)**: Dirige la verificación de manifiestos de artefactos para comprobaciones de reproducibilidad y la redacción estructurada por secciones con preguntas abiertas para planes de gestión de datos.
+
+## Cómo funciona
+
+![dsh-research-skills atomic registration workflow](docs/assets/dsh-research-skills-flow-v5-light.svg)
+
+Durante el inicio del complemento, `apply()` lee los siete archivos `skills/<name>/SKILL.md` desde disco y los registra atómicamente con `ctx.skills.register`. La validación es todo-o-nada: si algún archivo `SKILL.md` falta o está malformado, toda la llamada `apply()` falla limpiamente en lugar de registrar un conjunto parcial de habilidades. El complemento no registra herramientas propias; cada `SKILL.md` referencia herramientas concretas proporcionadas por complementos de investigación complementarios (`lit_search`, `cite_verify`, `claim_check`, `research_trail`, `repro_audit`, `dmp` y otros).
+
+## Comandos, herramientas e interfaz
+
+`dsh-research-skills` registra **7 habilidades** y **0 herramientas**:
+
+| Habilidad | Escenario de activación | Salida terminal requerida |
+|---|---|---|
+| `literature-review` | Revisión, trabajo relacionado o mapa de evidencias | Informe de suficiencia + informe sellado |
+| `citation-audit` | Verificación de lista de referencias y comprobación de retractación | Veredicto por referencia + exportación |
+| `claim-evidence-audit` | Comprobación de afirmaciones del manuscrito frente a evidencias | Pista afirmación → evidencia → veredicto |
+| `manuscript-preflight` | Verificación del manuscrito previa al envío | Hallazgos por comprobación + lista "no comprobado" |
+| `reviewer-response` | Réplica punto por punto de revisión por pares | Tabla de cobertura + carta de respuesta |
+| `reproducibility-audit` | Revisión de reproducibilidad de código/datos | Manifiesto de artefactos + veredicto de deriva |
+| `data-management-plan` | DMP, ética o declaración de disponibilidad de datos | Secciones completadas + preguntas abiertas |
+
+## Configuración
+
+El complemento expone un único interruptor booleano (`enabled`, por defecto `true`). Consulta [docs/configuration.md](docs/configuration.md) para ver el esquema completo y los detalles de registro.
+
+## Límites de seguridad, permisos y limitaciones conocidas
+
+- **Cero efectos secundarios en ejecución**: El complemento no realiza solicitudes de red, no escribe archivos, no crea almacenamiento en el espacio de trabajo y no ejecuta comandos de shell.
+- **Carga de habilidades de solo lectura**: El inicio únicamente lee los siete archivos `SKILL.md` incluidos dentro del directorio del paquete instalado.
+- **Herramientas complementarias requeridas para la ejecución**: Las habilidades describen secuencias de llamadas a herramientas (`lit_search`, `cite_verify`, `claim_check`, etc.), pero no las incluyen; si un complemento complementario no está instalado, la habilidad instruye al agente a registrar esa comprobación en la lista "no comprobado" en lugar de fabricar resultados.
+- **Registro atómico**: Un archivo `SKILL.md` dañado o ausente aborta toda la carga del complemento para que ningún conjunto de habilidades registrado a medias entre en el host.
 
 ## Compatibilidad
 
-| | |
-|---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
-| Node | `^22.19.0 \|\| >=24.9.0` |
-| Dependencias en tiempo de ejecución | **cero** |
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `>=24.9.0 <25`
+- **Dependencias peer**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
+- **Dependencias de ejecución**: Ninguna (cero dependencias)
 
-## Desarrollo
+## Extensiones y uso avanzado
 
-![dsh-research-skills suite de tests y compuertas del paquete: una mockup ilustrativo (salida real renderizada) de los 3 tests — los siete archivos SKILL.md cargan, el frontmatter malformado se rechaza, los siete skills se registran mediante ctx.skills y enabled: false no registra ninguno — seguida de la salida de las compuertas del paquete y del lockfile](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-demo.gif)
+- **Componible con cualquier subconjunto de complementos de investigación**: Instala solo los complementos complementarios que necesites (como `dsh-cite-verify`, `dsh-retraction-watch`, `dsh-statcheck` o `dsh-response-letter`); los SOP se degradan limpiamente listando explícitamente las comprobaciones no disponibles.
+- **Alineación con políticas del espacio de trabajo**: Combínalo con `dsh-research-report` para sellar las salidas producidas bajo cada SOP en una pista de sesión auditable.
 
-*Animado: la salida real de `pnpm test`, `pnpm run verify:package` y `pnpm run check:lockfile` el 2026-11-21 (3 tests en 1 archivo; el plugin no tiene CLI, así que su propia suite y las compuertas del paquete son la ejecución). La marca de aprobado se omite porque la fuente del terminal no tiene ese glifo; los nombres de archivo, los conteos y las líneas de las compuertas son literales.*
+## Preguntas frecuentes
 
-**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar este paquete en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre Research Skills, la insignia v0.1.9, el id de paquete dsh-research-skills, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
+**¿Instala `dsh-research-skills` automáticamente las herramientas de investigación subyacentes?**
+No. Solo registra las siete definiciones SOP `SKILL.md`. Instala los complementos de herramientas complementarios que desees ejecutar junto a él.
 
-![dsh-research-skills captura real de la interfaz web de DSH: la página de detalle del plugin en Plugins → Installed con el nombre Research Skills, la insignia v0.1.9 y el estado de los componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-skills/main/docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
+**¿Por qué falla `apply()` por completo si un `SKILL.md` está malformado?**
+El registro atómico evita que paquetes de flujo de trabajo parciales o incoherentes se carguen silenciosamente en un entorno de investigación.
 
-*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
+**¿Envía este complemento texto del manuscrito por la red?**
+No. Tiene cero código de red y cero dependencias de ejecución; el acceso a red solo ocurre en herramientas complementarias que lo requieran explícitamente.
 
-```sh
+## Ecosistema e interoperabilidad
+
+`dsh-research-skills` sirve como capa de orquestación de flujos de trabajo en toda la suite de complementos de investigación PerryLink, referenciando herramientas de `dsh-lit-search`, `dsh-cite-verify`, `dsh-retraction-watch`, `dsh-claim-verify`, `dsh-statcheck`, `dsh-response-letter`, `dsh-research-report` y paquetes relacionados. Explora el catálogo completo en [docs/family.md](docs/family.md).
+
+## Desarrollo y licencia
+
+```bash
 pnpm install
-pnpm run check:lockfile
-pnpm typecheck
 pnpm test
-pnpm build
-pnpm verify:package
+pnpm run build
 ```
 
-El lockfile se commitea exactamente como lo escribe `pnpm install --lockfile-only` (dos documentos: el documento del gestor de paquetes de pnpm y luego el documento del proyecto), así que un install local no lo reescribe. `pnpm run check:lockfile` falla cuando el lockfile se desvía de `package.json` o pierde esa forma.
+Licenciado bajo la licencia [Apache-2.0](LICENSE).
 
-## Licencia
-
-Apache-2.0. Ver [LICENSE](LICENSE).
-
-## Familia y agradecimientos
-
-<details>
-<summary>Desplegar todos los plugins</summary>
-
-| Plugin | Estado |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 RETIRADO — ver el README del repositorio |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 CONGELADO — ver el README del repo |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** | 🧊 CONGELADO — ver el README del repo |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 CONGELADO — ver el README del repositorio |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 CONGELADO — ver el README del repo |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 RETIRADO — ver el README del repositorio |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 RETIRADO — ver el README del repositorio |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
-
-</details>
+<!-- automd:footer -->
+<!-- /automd:footer -->

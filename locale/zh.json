@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "科研 SOP 技能",
-    "description": "七个科研 SOP 技能：文献综述、引文审计、断言/证据审计、投稿前检查、审稿回复、可复现性审计与数据管理计划；每个技能都以记录或明确结论收尾。"
+    "description": "面向 DeepSeek Harness 的七个科研标准流程技能：文献综述、引文审计、断言证据审计、投稿前检查、审稿回复、可复现性审计与数据管理计划。",
+    "detail": "通过 ctx.skills.register 注册七个结构化科研 SOP 技能（literature-review、citation-audit、claim-evidence-audit、manuscript-preflight、reviewer-response、reproducibility-audit、data-management-plan），串联科研插件工具并以 REP 证据记录或明确结论收尾。"
   }
 }
