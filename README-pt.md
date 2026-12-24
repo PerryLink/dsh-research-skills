@@ -9,7 +9,7 @@
 ![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -80,7 +80,7 @@ O plugin expõe um único alternador booleano (`enabled`, padrão `true`). Consu
 
 ## Compatibilidade
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Dependências peer**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **Dependências de execução**: Nenhuma (zero dependências)

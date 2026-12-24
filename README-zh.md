@@ -9,7 +9,7 @@
 ![dsh-research-skills 在 DeepSeek Harness Web UI 中的插件卡片截图](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -80,7 +80,7 @@ plugins:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **对等依赖**：`@deepseek-ai/cordis`、`@deepseek-ai/schemastery`
 - **运行时依赖**：无（零依赖）
