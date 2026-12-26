@@ -36,7 +36,9 @@ plugins:
     enabled: true
 ```
 
-加载完成后，在对话中直接发起文献综述、引用核查、投稿前体检或审稿意见逐条回复等任务，宿主会自动匹配并加载对应的 `SKILL.md` 工作流。
+加载完成后，在对话中直接试一句（例如：`用 citation-audit 核查 ./paper.md 的所有参考文献并输出逐条判定`），宿主会自动匹配并加载对应的 `SKILL.md` 工作流。
+
+> **使用前注意**：本插件为**纯技能包（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**。建议配合 `dsh-research-pack` 安装以提供底层核验工具（`cite_verify`、`claim_check`、`repro_audit` 等）；未安装的底层工具会在报告中明确列为“未检查项”。
 
 ## 核心能力
 

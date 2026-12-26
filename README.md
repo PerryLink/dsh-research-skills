@@ -36,7 +36,9 @@ plugins:
     enabled: true
 ```
 
-Once loaded, invoke any of the seven workflows naturally in chat (for example, asking for a citation audit, manuscript preflight, or point-by-point reviewer response) so the host matches the corresponding `SKILL.md` procedure.
+Once loaded, try a first prompt in chat (for example: `Run a citation-audit on ./paper.md and report per-reference verdicts`) so the host matches the corresponding `SKILL.md` procedure.
+
+> **Before you start**: This is a **skill-only plugin (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Pair it with `dsh-research-pack` so the underlying verification tools (`cite_verify`, `claim_check`, `repro_audit`, etc.) are available; missing tools are explicitly reported as not checked.
 
 ## Core Capabilities
 
