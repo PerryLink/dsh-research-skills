@@ -2,14 +2,14 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | [简体中文](README-zh.md) | Español
+[English](README-en.md) | [简体中文](README-zh.md) | Español
 
 **Siete habilidades SOP de investigación para DeepSeek Harness: cada una termina en un registro o un veredicto explícito, nunca solo en prosa.**
 
 ![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -81,7 +81,7 @@ El complemento expone un único interruptor booleano (`enabled`, por defecto `tr
 ## Compatibilidad
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25`
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
 - **Dependencias peer**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **Dependencias de ejecución**: Ninguna (cero dependencias)
 

@@ -2,14 +2,14 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | [简体中文](README-zh.md) | हिन्दी
+[English](README-en.md) | [简体中文](README-zh.md) | हिन्दी
 
 **DeepSeek Harness के लिए सात शोध SOP स्किल — प्रत्येक एक रिकॉर्ड या स्पष्ट निर्णय में समाप्त होता है, कभी केवल गद्य में नहीं।**
 
 ![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -81,7 +81,7 @@ plugins:
 ## संगतता
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25`
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
 - **पीयर निर्भरताएँ**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **रनटाइम निर्भरताएँ**: कोई नहीं (शून्य निर्भरताएँ)
 
