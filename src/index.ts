@@ -178,26 +178,38 @@ export function loadSkills(directory?: string): ParsedSkill[] {
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const logger = ctx.logger('research-skills')
   if (config.enabled === false) {
     logger.info('disabled: enabled is false — no skills are registered')
     return
   }
+  const registerAll = (scope: Context, registry: SkillRegistrySeam): void => {
+    for (const skill of loadSkills()) {
+      scope.effect(() => registry.register({
+        name: skill.name,
+        description: skill.description,
+        content: skill.content,
+        path: skill.path,
+        ...(skill.whenToUse === undefined ? {} : { whenToUse: skill.whenToUse }),
+        metadata: { provider: 'dsh-research-skills', version: VERSION },
+      }), `research-skills: ${skill.name}`)
+    }
+  }
   const registry = ctx.get('skills') as SkillRegistrySeam | undefined
-  if (registry === undefined) {
-    logger.info('ctx.skills is not mounted; no skills are registered')
+  if (registry !== undefined) {
+    registerAll(ctx, registry)
     return
   }
-  for (const skill of loadSkills()) {
-    ctx.effect(() => registry.register({
-      name: skill.name,
-      description: skill.description,
-      content: skill.content,
-      path: skill.path,
-      ...(skill.whenToUse === undefined ? {} : { whenToUse: skill.whenToUse }),
-      metadata: { provider: 'dsh-research-skills', version: VERSION },
-    }), `research-skills: ${skill.name}`)
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['skills'], (scope) => {
+      if ((scope as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+      const late = scope.get('skills') as SkillRegistrySeam | undefined
+      if (late !== undefined) registerAll(scope, late)
+    })
+    return
   }
+  logger.info('ctx.skills is not mounted; no skills are registered')
 }
 
 export { VERSION }

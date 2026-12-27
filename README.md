@@ -1,5 +1,7 @@
 # dsh-research-skills
 
+[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English | [简体中文](README-zh.md)
@@ -9,12 +11,17 @@ English | [简体中文](README-zh.md)
 ![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**4,142**（2026-11-10 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-10:2026-12-21/dsh-research-skills)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-research-skills 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Overview
 
@@ -82,7 +89,7 @@ The plugin exposes a single boolean toggle (`enabled`, default `true`). See [doc
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Peer dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **Runtime dependencies**: None (zero dependencies)
@@ -119,3 +126,7 @@ Licensed under the [Apache-2.0](LICENSE) license.
 
 <!-- automd:footer -->
 <!-- /automd:footer -->
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
