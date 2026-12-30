@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { VERSION } from './version.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'research-skills'
@@ -178,8 +179,7 @@ export function loadSkills(directory?: string): ParsedSkill[] {
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const logger = ctx.logger('research-skills')
   if (config.enabled === false) {
     logger.info('disabled: enabled is false — no skills are registered')
