@@ -178,7 +178,8 @@ export function loadSkills(directory?: string): ParsedSkill[] {
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
-  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const logger = ctx.logger('research-skills')
   if (config.enabled === false) {
     logger.info('disabled: enabled is false — no skills are registered')
@@ -203,7 +204,8 @@ export function apply(ctx: Context, config: Config): void {
   }
   if (typeof ctx.inject === 'function') {
     ctx.inject(['skills'], (scope) => {
-      if ((scope as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+      const scopeFiber = (scope as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
       const late = scope.get('skills') as SkillRegistrySeam | undefined
       if (late !== undefined) registerAll(scope, late)
     })

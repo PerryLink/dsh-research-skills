@@ -4,14 +4,12 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-English | [简体中文](README-zh.md)
-
 **Seven research SOP skills for DeepSeek Harness — each one ends in a record or an explicit verdict, never prose alone.**
 
 ![dsh-research-skills registered in the DeepSeek Harness Web UI](docs/assets/dsh-research-skills-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -19,9 +17,9 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-research-skills 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run a `citation-audit` on `./paper.md` and report per-reference verdicts.
 
 ## Overview
 
@@ -89,8 +87,8 @@ The plugin exposes a single boolean toggle (`enabled`, default `true`). See [doc
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode)
+- **Node.js**: `^24.22.3 || >=26.13.1`
 - **Peer dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **Runtime dependencies**: None (zero dependencies)
 
